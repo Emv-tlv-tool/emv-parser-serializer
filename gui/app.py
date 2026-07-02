@@ -1,3 +1,4 @@
+import contextlib
 import os
 import queue
 import re
@@ -444,8 +445,8 @@ class App(ctk.CTk):
                 continue
 
             prefix = full_text[:idx]
-            matched = full_text[idx:idx + len(query)]
-            suffix = full_text[idx + len(query):]
+            matched = full_text[idx : idx + len(query)]
+            suffix = full_text[idx + len(query) :]
 
             # Gérer le cas où le mot est déjà encadré par des crochets
             if prefix.endswith("[") and suffix.startswith("]"):
@@ -490,10 +491,8 @@ class App(ctk.CTk):
         self._highlight_overlays = []
 
         for item, original_text in self._hidden_texts.items():
-            try:
+            with contextlib.suppress(Exception):
                 self._tree.item(item, text=original_text)
-            except Exception:
-                pass
         self._hidden_texts.clear()
 
     def _prev_result(self):

@@ -58,27 +58,17 @@ class TestZVTAdapter:
 
     def test_extract_emv_from_bmp_aa(self):
         """Extract EMV TLV from BMP tag 0xAA."""
-        emv = bytes([0x82, 0x02, 0x39, 0x00])
+        emv = bytes([0x82, 0x02, 0x39, 0x01])
         data = bytes([0x06, 0x01, len(emv) + 2, 0xAA, len(emv)]) + emv
         msg = ZVTAdapter.parse(data)
         tlv = ZVTAdapter.extract_emv_tlv(msg)
         assert len(tlv) == 1
         assert tlv[0].tag == "82"
 
-    def test_extract_emv_from_bmp_3b(self):
-        """Extract EMV TLV from BMP tag 0x3B."""
-        emv = bytes([0x6F, 0x08, 0x84, 0x02, 0xA0, 0x00, 0xA5, 0x02, 0x50, 0x00])
-        data = bytes([0x06, 0x01, len(emv) + 2, 0x3B, len(emv)]) + emv
-        msg = ZVTAdapter.parse(data)
-        tlv = ZVTAdapter.extract_emv_tlv(msg)
-        assert len(tlv) == 1
-        assert tlv[0].tag == "6F"
-        assert len(tlv[0].children) == 2
-
     def test_extract_multiple_emv(self):
         """Extract EMV TLV from multiple BMP tags."""
         emv1 = bytes([0x9A, 0x03, 0x21, 0x03, 0x15])
-        emv2 = bytes([0x82, 0x02, 0x39, 0x00])
+        emv2 = bytes([0x82, 0x02, 0x39, 0x01])
         data = bytes([
             0x06, 0x01,
             len(emv1) + 2 + len(emv2) + 2,

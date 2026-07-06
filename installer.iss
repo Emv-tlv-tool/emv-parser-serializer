@@ -64,7 +64,7 @@ begin
       if not DirExists(ExpandConstant('{app}\dictionaries')) then
         CreateDir(ExpandConstant('{app}\dictionaries'));
 
-      if FileCopy(CustomPage.Values[0],
+      if CopyFile(CustomPage.Values[0],
                   ExpandConstant('{app}\dictionaries\custom_tags.json'),
                   False) then
         Log('Custom dictionary copied from ' + CustomPage.Values[0])

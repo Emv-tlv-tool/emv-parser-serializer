@@ -60,6 +60,10 @@ begin
     { If the user selected a file, copy it to the dictionaries folder }
     if CustomPage.Values[0] <> '' then
     begin
+      { Ensure the dictionaries directory exists }
+      if not DirExists(ExpandConstant('{app}\dictionaries')) then
+        CreateDir(ExpandConstant('{app}\dictionaries'));
+
       if FileCopy(CustomPage.Values[0],
                   ExpandConstant('{app}\dictionaries\custom_tags.json'),
                   False) then
